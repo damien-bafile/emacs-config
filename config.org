@@ -526,10 +526,11 @@
       (dap-gdb-lldb-setup))
     (setq dap-lldb-debug-program
           `(,(executable-find "lldb-vscode"))))
-  ;; PHP debug adapter
-  (when (executable-find "node")
-    (require 'dap-php)
-    (setq dap-php-debug-program `(,(executable-find "node"))))
+  ;; PHP debug adapter: loaded on demand only. Requiring dap-php eagerly
+  ;; makes dap-utils check for the xdebug.php-debug VS Code extension and
+  ;; message about it on every startup. If you need PHP debugging, run
+  ;; M-x dap-php-setup once (it downloads the adapter and sets
+  ;; dap-php-debug-program correctly).
   ;; Python debug adapter
   (when (executable-find "debugpy")
     (require 'dap-python)
