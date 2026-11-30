@@ -811,11 +811,13 @@
   (lsp-mssql-connections
    [(:server "localhost" :database "master" :user "SA" :password "change-me")])
   :hook (sql-mode . lsp)
-  :bind (:map sql-mode-map
-              ("C-c l c" . lsp-mssql-connect)
-              ("C-c l b" . lsp-mssql-execute-buffer)
-              ("C-c l r" . lsp-mssql-execute-region)
-              ("C-c l o" . lsp-mssql-object-explorer)))
+  :config
+  ;; sql-mode-map only exists once sql.el is loaded, so bind there.
+  (with-eval-after-load 'sql
+    (define-key sql-mode-map (kbd "C-c l c") #'lsp-mssql-connect)
+    (define-key sql-mode-map (kbd "C-c l b") #'lsp-mssql-execute-buffer)
+    (define-key sql-mode-map (kbd "C-c l r") #'lsp-mssql-execute-region)
+    (define-key sql-mode-map (kbd "C-c l o") #'lsp-mssql-object-explorer)))
 #+end_src
 
 * Arduino
