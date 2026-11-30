@@ -142,7 +142,7 @@
   (doom-modeline-bar-width 4)
   (doom-modeline-icon t)
   (doom-modeline-major-mode-icon t)
-  (doom-modeline-buffer-file-name-style 'truncate-upto-project)
+  (doom-modeline-buffer-file-name-style 'truncate-from-project)
   (doom-modeline-vcs-max-length 24))
 #+end_src
 
