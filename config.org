@@ -511,7 +511,11 @@
 (use-package flycheck
   :hook (after-init . global-flycheck-mode)
   :custom
-  (flycheck-disabled-checkers '(org-lint)))
+  (flycheck-disabled-checkers '(org-lint))
+  ;; No checkers exist for these modes; don't enable Flycheck there, which
+  ;; also avoids the "no syntax checker supports ..." notice once per mode.
+  (flycheck-global-modes
+   '(not makefile-gmake-mode makefile-mode cmake-mode text-mode org-mode)))
 #+end_src
 
 * Debugging
