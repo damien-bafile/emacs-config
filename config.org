@@ -641,7 +641,8 @@
 
 * CMake
 #+begin_src emacs-lisp
-(use-package cmake-mode :defer t)
+(use-package cmake-mode
+  :mode ("CMakeLists\\.txt\\'" "\\.cmake\\'"))
 #+end_src
 
 * Just (Justfiles)
