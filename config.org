@@ -33,6 +33,12 @@
 (when-let* ((local-bin (expand-file-name ".local/bin" (getenv "HOME"))))
   (when (file-directory-p local-bin)
     (add-to-list 'exec-path local-bin)))
+
+;; Manually installed clangd (lsp-mode's curl download fails behind the
+;; corporate TLS proxy); the lib/ resource dir sits next to bin/.
+(when-let* ((clangd-bin (expand-file-name ".local/bin/clangd/bin" (getenv "HOME"))))
+  (when (file-directory-p clangd-bin)
+    (add-to-list 'exec-path clangd-bin)))
 #+end_src
 
 * Server
